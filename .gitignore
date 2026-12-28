@@ -1,0 +1,19 @@
+node_modules/
+dist/
+# your own workout stays on your machine
+web/my-workout.js
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+*.keystore
+keystore.properties
+local.properties
+google-services.json
+# Android builds
+android/**/build/
+android/.gradle/
+*.apk
+*.aab
