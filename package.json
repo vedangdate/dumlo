@@ -1,8 +1,8 @@
 {
-  "name": "workout-timer",
+  "name": "dumlo",
   "version": "1.0.0",
   "private": true,
-  "description": "A voice-led interval timer for home workouts, with plans by Claude",
+  "description": "Dumlo, a voice-led interval timer for home workouts, with plans by Claude",
   "scripts": { "build": "node build.js", "test": "node --test \"tests/*.test.js\"" },
   "devDependencies": { "jsdom": "26.1.0" }
 }

@@ -1,3 +1,4 @@
+// Dumlo, the page. The shared parts are in moves.js, plan.js and timer.js.
 "use strict";
 {
 /* ---------- small helpers ---------- */

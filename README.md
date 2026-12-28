@@ -1,6 +1,6 @@
-# Workout timer
+# Dumlo
 
-A voice-led interval timer for home workouts, in the style of a Pomodoro timer. It times each move and each break, calls out what comes next, and shows a drawing of the move, so nobody has to watch a clock.
+Dumlo is a voice-led interval timer for home workouts, in the style of a Pomodoro timer. It times each move and each break, calls out what comes next, and shows a drawing of the move, so nobody has to watch a clock.
 
 ## What it does
 
