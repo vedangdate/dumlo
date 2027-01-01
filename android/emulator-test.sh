@@ -3,6 +3,8 @@
 set -x; mkdir -p shots
 find built -name "*.apk"
 adb install -r "$(find built -name "*x86_64-debug.apk")" && adb install -r "$(find built -name "*androidTest.apk")" || exit 1
+# The emulator is slow to settle, and its own launcher sometimes puts a warning over everything
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure anr_show_background 0; sleep 20; adb shell am force-stop com.google.android.apps.nexuslauncher
 adb logcat -c
 adb shell am instrument -w app.dumlo.test.test/androidx.test.runner.AndroidJUnitRunner | tee shots/result.txt
 adb logcat -d > shots/log.txt
