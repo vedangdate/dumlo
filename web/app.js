@@ -19,7 +19,8 @@ const BUILTIN = {first: {...tidy(OWN.plan), id: "first"},
 
 /* ---------- what is kept ---------- */
 const docs = load("docs", {});            // edited or saved plans, and the log, by id
-const set = {voice:"auto", voiceName:"", calls:true, beeps:true, ...load("set", {})};
+const set = {voice:"auto", voiceName:"", calls:true, beeps:true, look:"auto", ...load("set", {})};
+const dress = () => { if (set.look === "auto") delete document.documentElement.dataset.look; else document.documentElement.dataset.look = set.look; }; dress();
 const KEEP = OWN.keep;
 const form = {minutes:45, focus:OWN.focus || "Whole body", effort:"Gentle", ask:"", keep:KEEP, ...load("form", {})};
 let cur = load("cur", "first"), open = "", undo = null, busy = "", aiNote = "", cloud = null;
@@ -137,11 +138,14 @@ function finish(whole) {
 }
 
 /* ---------- workout screen ---------- */
+const SHAPES = {play: "M7 4.5v15l12-7.5z", pause: "M7 5h2v14H7zM15 5h2v14h-2z", next: "M5 6v12l9.5-6zM19 5.5v13", back: "M19 6v12l-9.5-6zM5 5.5v13", close: "M5.5 5.5l13 13M18.5 5.5l-13 13", full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"};
+const glyph = n => `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"${n === "full" ? ' style="fill:none"' : ""}><path d="${SHAPES[n]}"/></svg>`;
+const bars = (ps, id = "") => `<div class="bars"${id ? ` id="${id}"` : ""} aria-hidden="true">${ps.map(p => `<i class="${p.k === "work" ? "w" : ""}" style="flex:${p.s} 0 0"></i>`).join("")}</div>`;
 function frame() {
   $("run").innerHTML = `<div id="drain"></div>
-  <div class="bar"><button data-act="end" id="end">End</button><div><div class="prog" id="prog">${S.plan.blocks.map((b, i) => `<i style="flex:${sum(S.ps.filter(p => p.b === i).map(p => p.s))} 0 0"><b></b></i>`).join("")}</div><p id="where"></p></div><button data-act="full" id="full">Full screen</button></div>
-  <div class="stage" data-act="toggle" id="stage"><span class="state" id="state"></span><span class="what" id="what"></span><span class="pic" id="pic"></span><span class="time" id="time" role="timer"></span><span class="next" id="next"></span></div>
-  <div class="ctl"><p class="warn" id="warn" hidden></p><div class="big"><button data-act="back" id="back">Back</button><button class="pp" data-act="toggle" id="pp">Pause</button><button data-act="skip" id="skip">Skip</button></div>
+  <div class="bar"><button class="x" data-act="end" id="end" aria-label="End the workout">${glyph("close")}</button><p id="where"></p><button class="x" data-act="full" id="full" aria-label="Full screen">${glyph("full")}</button></div>
+  <div class="mid">${bars(S.ps.slice(1), "prog")}<div class="stage" data-act="toggle" id="stage"><span class="state" id="state"></span><span class="what" id="what"></span><span class="pic" id="pic"></span><span class="time" id="time" role="timer"></span><span class="next" id="next"></span></div></div>
+  <div class="ctl"><p class="warn" id="warn" hidden></p><div class="big"><button data-act="back" id="back" aria-label="Back">${glyph("back")}</button><button class="pp" data-act="toggle" id="pp"></button><button data-act="skip" id="skip" aria-label="Skip">${glyph("next")}</button></div>
   <div class="small"><button data-act="again" id="again">Say again</button><button data-act="more" id="more">Add 15 s</button><button data-act="how" id="how">How to</button><button data-act="swap" id="swap">Swap</button>${AI ? `<button data-act="ask" id="ask">Ask</button>` : ""}</div></div>`;
   S.shown = "";
 }
@@ -154,16 +158,16 @@ function paint() {
   put("time", mmss(left)); $("time").classList.toggle("long", left >= 60);
   const after = p.k === "work" ? S.ps[S.i + 1] : null, an = after && S.next(S.i + 1);
   put("next", p.k === "work" ? (!after ? "Last one" : after.k === "work" ? `Then ${after.n}` : `Then ${mmss(after.s)}${after.s < 60 ? " s" : ""} ${after.brk ? "break" : "rest"}, ${an ? an.n : ""}`) : w ? `${b.name}${b.rounds > 1 ? `, round ${(S.ps[S.i + 1]?.round ?? p.round) + 1} of ${b.rounds}` : ""}` : "");
-  put("pp", S.paused ? "Resume" : "Pause");
+  const pp = S.paused ? "Resume" : "Pause"; if ($("pp").getAttribute("aria-label") !== pp) { $("pp").setAttribute("aria-label", pp); $("pp").innerHTML = glyph(S.paused ? "play" : "pause"); }
   const all = S.totalLeft(); put("where", `${b.name}${b.rounds > 1 ? ` ${p.round + 1}/${b.rounds}` : ""}, ${Math.ceil(all / 60)} min left`);
   if (S.shown !== (w?.n || "")) { S.shown = w?.n || ""; $("pic").innerHTML = pic(S.shown); }
-  $("drain").style.transform = `scaleY(${1 - clamp(left / p.s, 0, 1)})`;
-  [...$("prog").children].forEach((e, i) => { const mine = S.ps.map((x, j) => [x, j]).filter(([x]) => x.b === i), t = sum(mine.map(([x]) => x.s)), d = sum(mine.map(([x, j]) => j < S.i ? x.s : j === S.i ? x.s - left : 0)); e.firstChild.style.transform = `scaleX(${t ? clamp(d / t, 0, 1) : 0})`; });
+  $("drain").style.transform = `scaleY(${clamp(left / p.s, 0, 1)})`;
+  [...$("prog").children].forEach((e, j) => e.style.setProperty("--p", (j + 1 < S.i ? 100 : j + 1 > S.i ? 0 : 100 * (1 - clamp(left / p.s, 0, 1))) + "%"));
   const warn = Voice.heard === "none" && set.voice !== "off" ? "No voice in this browser, so follow the beeps. Chrome has one." : Screen.ok === false ? "Your screen may switch off by itself. Set a longer screen timeout first." : "";
   put("warn", warn); $("warn").hidden = !warn;
 }
 function finished(r) {
-  $("done").hidden = false; $("done").innerHTML = `<div><h1>${r.whole ? "Done" : "Stopped"}</h1><p>${esc(r.title)}, ${mins(r.secs)} of ${mins(r.planned)} minutes.</p>
+  $("done").hidden = false; $("done").innerHTML = `<div><h1>${r.whole ? "Done. Good work" : "Stopped early"}</h1><p class="much"><b>${mins(r.secs)}</b><span>minutes<br>of ${mins(r.planned)}, ${esc(r.title)}</span></p>
   <fieldset class="chips"><legend>How was it?</legend>${["Too easy","Just right","Too hard"].map((t, i) => `<button id="rate${i}" data-act="rate" data-v="${t}" data-id="${r.id}" aria-pressed="${r.rate === t}">${t}</button>`).join("")}</fieldset>
   <div><label for="rnote">Anything to change next time?</label><input id="rnote" data-id="${r.id}" maxlength="200" placeholder="Longer rests after push-ups" value="${esc(r.note)}"></div>
   ${AI ? `<button class="main" data-act="nextplan" id="nextplan">Plan the next one from this</button>` : ""}<button data-act="home" id="toHome">Back to plans</button></div>`;
@@ -173,11 +177,11 @@ function finished(r) {
 function home() {
   const p = planOf(cur), secs = total(p), live = load("live", null), ps = periods(p), names = ps.filter(x => x.k === "work").map(x => x.n);
   const y = window.scrollY, had = document.activeElement?.id;
-  $("hero").innerHTML = `<div class="hero"><div><h1>${esc(p.title)}</h1><p>${mins(secs)} minutes, ${new Set(names).size} moves${p.note ? ". " + esc(p.note) : ""}</p></div>
+  $("hero").innerHTML = `<div class="hero"><div><h1>${esc(p.title)}</h1><p class="sub">${mins(secs)} minutes, ${new Set(names).size} moves</p></div>
   <div class="art">${pic(names.find(n => move(n)?.g === "strength" && move(n).f) || names.find(move) || "")}</div>
   <div style="display:grid;gap:18px">${live && Date.now() - live.at < 6 * 36e5 ? `<div class="resume"><span>You stopped partway through ${esc(live.plan.title)}, at ${esc((live.ps.slice(live.i).find(x => x.k === "work") || {}).n || "the end")}.</span><div class="row"><button data-act="pickup" id="pickup">Carry on</button><button class="quiet" data-act="droplive" id="droplive">Forget it</button></div></div>` : ""}
   <button class="go" data-act="start" id="start">Start</button>
-  <div class="strip">${p.blocks.map((b, i) => { const s = sum(ps.filter(x => x.b === i).map(x => x.s)); return `<div style="flex:${s + 400} 0 0"><i></i><span>${esc(b.name)}<br>${mins(s)} min</span></div>`; }).join("")}</div></div></div>`;
+  ${bars(ps)}<div class="names">${p.blocks.map((b, i) => `<span style="flex:${sum(ps.filter(x => x.b === i).map(x => x.s)) + 240} 0 0">${esc(b.name)}</span>`).join("")}</div></div>${p.note ? `<p class="soft">${esc(p.note)}</p>` : ""}</div>`;
   ai(); list(p); savedList(); logList();
   if (had && $(had)) $(had).focus({preventScroll: true}); window.scrollTo(0, y);
 }
@@ -217,7 +221,7 @@ function sheet(title, html) { if ($("sheet").hidden) ret = document.activeElemen
 function closeSheet() { if ($("sheet").hidden) return; $("sheet").hidden = true; $("sheet").innerHTML = ""; Mic?.stop?.()?.catch?.(() => {}); if (ret && $(ret)) $(ret).focus({preventScroll: true}); }
 function settings(msg) {
   const v = Voice.list().filter(x => /^(en|hi|mr)/i.test(x.lang));
-  sheet("Voice and sound", `<fieldset class="chips"><legend>Voice</legend>${[["auto", "Phone voice"], ["claude", "Claude's voice"], ["off", "Beeps only"]].filter(([k]) => k !== "claude" || Voice.claude).map(([k, t]) => `<button data-act="setv" data-v="${k}" id="v-${k}" aria-pressed="${set.voice === k}">${t}</button>`).join("")}</fieldset>
+  sheet("Settings", `<fieldset class="chips"><legend>Look</legend>${[["auto", "Same as phone"], ["light", "Light"], ["dark", "Dark"]].map(([k, t]) => `<button data-act="look" data-v="${k}" id="k-${k}" aria-pressed="${set.look === k}">${t}</button>`).join("")}</fieldset><fieldset class="chips"><legend>Voice</legend>${[["auto", "Phone voice"], ["claude", "Claude's voice"], ["off", "Beeps only"]].filter(([k]) => k !== "claude" || Voice.claude).map(([k, t]) => `<button data-act="setv" data-v="${k}" id="v-${k}" aria-pressed="${set.voice === k}">${t}</button>`).join("")}</fieldset>
   ${v.length && set.voice === "auto" ? `<div><label for="voicesel">Which one</label><select id="voicesel"><option value="">Automatic</option>${v.map(x => `<option value="${esc(x.name)}"${x.name === set.voiceName ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>` : ""}
   <div class="chips"><button data-act="flag" data-k="calls" id="f-calls" aria-pressed="${set.calls}">Halfway and 10-second calls</button><button data-act="flag" data-k="beeps" id="f-beeps" aria-pressed="${set.beeps}">Beeps</button></div>
   <button class="main" data-act="test" id="test">Test the sound</button><p id="testout" role="status">${esc(msg || "")}</p><button data-act="close" id="close">Close</button>`);
@@ -321,7 +325,7 @@ const ACT = {
   load: e => { cur = e.dataset.id; save("cur", cur); open = ""; undo = null; home(); window.scrollTo(0, 0); },
   del: e => { gone = clone(docs[e.dataset.id]); keep({id: gone.id, kind: gone.kind, deleted: true}); if (cur === gone.id) { cur = "first"; save("cur", cur); } home(); toast("Deleted", true); },
   undel: () => { if (gone) keep(gone); gone = null; $("toast").innerHTML = ""; home(); },
-  settings: () => settings(), setv: e => { set.voice = e.dataset.v; save("set", set); settings(); }, flag: e => { set[e.dataset.k] = !set[e.dataset.k]; save("set", set); settings(); }, test,
+  settings: () => settings(), look: e => { set.look = e.dataset.v; save("set", set); dress(); settings(); }, setv: e => { set.voice = e.dataset.v; save("set", set); settings(); }, flag: e => { set[e.dataset.k] = !set[e.dataset.k]; save("set", set); settings(); }, test,
 };
 document.addEventListener("click", e => { if (e.target.id === "sheet") return $("sheet").querySelector("[data-act=resumeclose]") ? ACT.resumeclose() : closeSheet(); const b = e.target.closest("[data-act]"); if (b && !b.disabled) ACT[b.dataset.act]?.(b, +b.dataset.d); });
 document.addEventListener("input", e => { const v = e.target.value; if (e.target.id === "askbox") { form.ask = v; save("form", form); } if (e.target.id === "keepbox") { form.keep = v; save("form", form); } });

@@ -30,7 +30,7 @@ test("catches up after the page has been in the background", async () => { const
 test("carries on after the page was closed", async () => {
   const p = await page(); p.click("start"); p.go(40); const live = p.w.localStorage.getItem("wt.live"); const q = await page({store: {"wt.live": live}}); assert.match(q.text("hero"), /You stopped partway/); q.click("pickup"); assert.equal(q.text("what"), "March on the spot"); assert.deepEqual(q.errors, []);
 });
-test("ending early asks first and keeps the time", async () => { const p = await page(); p.click("start"); p.go(130); p.click("end"); assert.equal(p.text("state"), "Paused"); p.click("keepgoing"); assert.equal(p.text("state"), "Work"); p.click("end"); p.click("reallyend"); assert.match(p.text("done"), /Stopped/); assert.match(p.text("done"), /2 of/); });
+test("ending early asks first and keeps the time", async () => { const p = await page(); p.click("start"); p.go(130); p.click("end"); assert.equal(p.text("state"), "Paused"); p.click("keepgoing"); assert.equal(p.text("state"), "Work"); p.click("end"); p.click("reallyend"); assert.match(p.text("done"), /Stopped/); assert.match(p.text("done"), /2\s*minutes\s*of/); });
 test("editing, undo and reset", async () => {
   const p = await page(); p.click("o0-0"); p.click("work-p"); assert.equal(p.$("o0-0").querySelector(".t").textContent, "1:05"); p.click("undo"); assert.equal(p.$("o0-0").querySelector(".t").textContent, "1:00");
   p.click("o0-0"); p.click("cut"); assert.equal(p.w.document.querySelectorAll(".mv").length, 8); p.click("reset"); assert.equal(p.w.document.querySelectorAll(".mv").length, 9); p.click("undo"); assert.equal(p.w.document.querySelectorAll(".mv").length, 8);
@@ -46,12 +46,12 @@ test("Claude's plan is used, escaped, fitted and saved to the person's own space
   const p = await page({claude: c}); p.$("askbox").value = "no floor work"; p.$("askbox").dispatchEvent(new p.w.Event("input", {bubbles: true})); p.click("minutes0"); p.click("plan"); await wait(); await wait();
   assert.match(c.calls[0], /no floor work/); assert.match(c.calls[0], /10 minutes in all/); assert.match(p.text("hero"), /Easy <b>arms<\/b>/); assert.equal(p.w.document.querySelector("#hero b, .mv i"), null); assert.match(p.text("hero"), /10 minutes/);
   await new Promise(r => setTimeout(r, 40)); assert.ok(Object.keys(c.docs).some(k => k.startsWith("data/users/u1/plan-")));
-  p.click("start"); p.click("ask"); assert.equal(p.text("state"), "Paused"); p.click("q2"); await wait(); await wait(); assert.equal(p.text("answer"), "Go as low as feels easy."); assert.equal(p.said.at(-1), "Go as low as feels easy."); p.click("close"); assert.equal(p.text("pp"), "Pause"); assert.deepEqual(p.errors, []);
+  p.click("start"); p.click("ask"); assert.equal(p.text("state"), "Paused"); p.click("q2"); await wait(); await wait(); assert.equal(p.text("answer"), "Go as low as feels easy."); assert.equal(p.said.at(-1), "Go as low as feels easy."); p.click("close"); assert.equal(p.$("pp").getAttribute("aria-label"), "Pause"); assert.deepEqual(p.errors, []);
 });
 test("a refusal or a bad answer still leaves a workout", async () => {
   for (const bad of [{code: "rate_limited"}, {code: "not_granted"}, {blocks: "nope"}]) { const p = await page({claude: fake(bad)}); p.click("plan"); await wait(); await wait(); assert.match(p.text("hero"), /Whole body, 45 min/); assert.match(p.text("ai"), /built-in planner/); assert.deepEqual(p.errors, []); }
 });
 if (process.env.OWN) test("the private plan is 45 minutes and runs to the end", async () => {
-  const p = await page({own: require("fs").readFileSync(process.env.OWN, "utf8")}); assert.match(p.text("hero"), /45 minutes/); p.click("start"); p.go(45 * 60 + 9); assert.equal(p.$("done").hidden, true); p.go(2); assert.equal(p.$("done").hidden, false); assert.match(p.text("done"), /45 of 45/); assert.deepEqual(p.errors, []);
+  const p = await page({own: require("fs").readFileSync(process.env.OWN, "utf8")}); assert.match(p.text("hero"), /45 minutes/); p.click("start"); p.go(45 * 60 + 9); assert.equal(p.$("done").hidden, true); p.go(2); assert.equal(p.$("done").hidden, false); assert.match(p.text("done"), /45\s*minutes\s*of 45/); assert.deepEqual(p.errors, []);
   if (process.env.SHOW) console.log(p.said.slice(0, 60).join("\n"), "\n", p.said.length);
 });
