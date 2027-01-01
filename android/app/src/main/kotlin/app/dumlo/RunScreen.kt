@@ -17,8 +17,9 @@ class RunScreen(private val a: MainActivity) {
     private var phase: Phase? = null; private var mode = ""; private var sheet: android.app.Dialog? = null
     val view: View
 
+    private val wide = a.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
     init {
-        val wide = a.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         where = k.one(k.text("", 16, face = k.bold)).apply { gravity = Gravity.CENTER }; end = FrameLayout(a)
         state = k.text("", 24, face = k.bold).apply { gravity = Gravity.CENTER }; what = k.text("", if (wide) 36 else 42, face = k.big).apply { gravity = Gravity.CENTER; maxLines = 2 }; next = k.text("", 20, face = k.bold).apply { gravity = Gravity.CENTER; maxLines = 2 }; hint = k.text("", 15).apply { gravity = Gravity.CENTER; visibility = View.GONE }
         controls = k.row(26) { gravity = Gravity.CENTER }; small = k.row(6) {}
@@ -26,8 +27,8 @@ class RunScreen(private val a: MainActivity) {
         body = k.col {
             addView(top); addView(strip, k.lp(MATCH_PARENT, k.dp(if (wide) 20 else 34), top = 8))
             if (wide) addView(k.row(24) {
-                addView(k.col { gravity = Gravity.CENTER; addView(state); addView(what, k.lp(top = 2)); addView(figure, k.lp(MATCH_PARENT, 0, 1f, top = 4)); addView(next, k.lp(top = 4)) }, k.lp(0, MATCH_PARENT, 1f))
-                addView(k.col { gravity = Gravity.CENTER; addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 10)); addView(hint); addView(controls, k.lp(top = 12)); addView(small, k.lp(top = 10)) }, k.lp(0, MATCH_PARENT, 1f))
+                addView(k.col { gravity = Gravity.CENTER; addView(state); addView(what, k.lp(top = 2)); addView(figure, k.lp(MATCH_PARENT, 0, 1f, top = 4)); addView(next, k.lp(top = 4)); addView(hint); addView(small, k.lp(top = 10)) }, k.lp(0, MATCH_PARENT, 1f))
+                addView(k.col { gravity = Gravity.CENTER; addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 12)); addView(controls, k.lp(top = 14)) }, k.lp(0, MATCH_PARENT, 1f))
             }, k.lp(MATCH_PARENT, 0, 1f, top = 6))
             else { addView(state, k.lp(top = 14)); addView(what, k.lp(top = 2)); addView(figure, k.lp(MATCH_PARENT, 0, .46f, top = 8)); addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 18)); addView(next, k.lp(top = 16)); addView(hint, k.lp(top = 6)); addView(controls, k.lp(top = 18)); addView(small, k.lp(top = 18)) }
         }
@@ -44,7 +45,7 @@ class RunScreen(private val a: MainActivity) {
         figure.tint(ph.ink, blend(ph.ink, ph.fill, .18f), blend(ph.ink, ph.fill, .5f), blend(ph.ink, ph.fill, .6f))
         end.removeAllViews(); end.addView(k.icon(Glyph.CLOSE, "End the workout", 48, ph.ink, back, 20, ::end))
         controls.removeAllViews(); small.removeAllViews()
-        controls.addView(k.icon(Glyph.BACK, "Back", 72, ph.ink, back, 30) { s.back() }); controls.addView(k.icon(if (paused) Glyph.PLAY else Glyph.PAUSE, if (paused) "Resume" else "Pause", 100, ph.onKey, ph.key, 44) { s.toggle() }); controls.addView(k.icon(Glyph.NEXT, "Skip", 72, ph.ink, back, 30) { s.skip() })
+        controls.addView(k.icon(Glyph.BACK, "Back", if (wide) 56 else 72, ph.ink, back, if (wide) 24 else 30) { s.back() }); controls.addView(k.icon(if (paused) Glyph.PLAY else Glyph.PAUSE, if (paused) "Resume" else "Pause", if (wide) 72 else 100, ph.onKey, ph.key, if (wide) 32 else 44) { s.toggle() }); controls.addView(k.icon(Glyph.NEXT, "Skip", if (wide) 56 else 72, ph.ink, back, if (wide) 24 else 30) { s.skip() })
         fun little(t: String, go: () -> Unit) = small.addView(k.button(t, quiet = true, size = 15, go = go).apply { setTextColor(ph.ink); setPadding(0, k.dp(8), 0, k.dp(8)); maxLines = 1; background = k.press(back, 24, over = ph.ink) }, k.lp(0, WRAP_CONTENT, 1f))
         little("Repeat") { s.again() }; little("+15 s") { s.more() }; little("How to", ::how); little("Swap", ::swap); if (a.desk.claude.ready) little("Ask", ::ask)
     }

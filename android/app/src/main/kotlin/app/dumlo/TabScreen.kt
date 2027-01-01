@@ -27,7 +27,7 @@ class TabScreen(private val a: MainActivity) {
     val view: View = k.col { layoutParams = FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT); addView(scroll, k.lp(MATCH_PARENT, 0, 1f)); addView(bar) }
     private var pad = intArrayOf(0, 0, 0, 0)
 
-    fun room(p: IntArray) { pad = p; val side = maxOf(k.dp(16), (a.resources.displayMetrics.widthPixels - k.dp(620)) / 2); page.setPadding(side + p[0], k.dp(12) + p[1], side + p[2], k.dp(24)); bar.setPadding(k.dp(10) + p[0], k.dp(8), k.dp(10) + p[2], k.dp(8) + p[3]) }
+    fun room(p: IntArray) { pad = p; val side = maxOf(k.dp(16), (a.resources.displayMetrics.widthPixels - k.dp(620)) / 2); view.setPadding(0, p[1], 0, 0); page.setPadding(side + p[0], k.dp(12), side + p[2], k.dp(24)); bar.setPadding(k.dp(10) + p[0], k.dp(8), k.dp(10) + p[2], k.dp(8) + p[3]) }
 
     fun fill(top: Boolean = false) {
         val at = if (top) 0 else scroll.scrollY; page.removeAllViews(); bar.removeAllViews()

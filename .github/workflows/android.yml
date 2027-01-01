@@ -24,7 +24,7 @@ jobs:
       - name: Check the shared core still matches
         run: node android/gen-moves.js --check && node android/gen-parity.js --check
       - name: Build and run the unit tests
-        run: cd android && gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
+        run: cd android && gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
       - uses: actions/upload-artifact@v4
         if: always()
         with:
