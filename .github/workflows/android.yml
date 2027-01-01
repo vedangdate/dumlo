@@ -53,3 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: emulator, path: shots }
+      # The pictures go into the log as well, so they can be looked over without downloading anything
+      - name: Pictures
+        if: always()
+        run: for f in shots/*.webp; do echo "@@ $(basename $f)"; base64 -w 4000 $f; done; echo "@@ end"

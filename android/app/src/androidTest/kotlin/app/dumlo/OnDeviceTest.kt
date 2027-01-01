@@ -43,7 +43,7 @@ class OnDeviceTest {
     private fun <T> main(f: () -> T): T { var r: Result<T>? = null; ins.runOnMainSync { r = runCatching(f) }; return r!!.getOrThrow() }
     private fun rest(ms: Long = 500) { ins.waitForIdleSync(); SystemClock.sleep(ms) }
     private fun shell(c: String) = android.os.ParcelFileDescriptor.AutoCloseInputStream(ui.executeShellCommand(c)).use { it.readBytes().decodeToString() }
-    private fun shot(n: String) { rest(700); val b = ui.takeScreenshot() ?: return; File(ctx.filesDir, "shots").apply { mkdirs() }.let { File(it, "$n.png") }.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+    private fun shot(n: String) { rest(700); val b = ui.takeScreenshot() ?: return; File(ctx.filesDir, "shots").apply { mkdirs() }.let { File(it, "$n.webp") }.outputStream().use { b.compress(Bitmap.CompressFormat.WEBP_LOSSY, 84, it) } }
     private fun open() { a = ins.startActivitySync(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity; rest() }
     private fun find(t: String): AccessibilityNodeInfo? { fun walk(n: AccessibilityNodeInfo?): AccessibilityNodeInfo? { n ?: return null; if (n.text?.toString() == t || n.contentDescription?.toString() == t) return n; for (i in 0 until n.childCount) walk(n.getChild(i))?.let { return it }; return null }; return walk(ui.rootInActiveWindow) }
     private fun see(t: String, ms: Long = 5000): AccessibilityNodeInfo { val end = SystemClock.uptimeMillis() + ms; while (SystemClock.uptimeMillis() < end) { find(t)?.let { return it }; SystemClock.sleep(100) }; shot("missing-${t.take(20).replace(' ', '-')}"); throw AssertionError("Not on the screen: $t") }

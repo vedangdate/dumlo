@@ -1,7 +1,8 @@
 #!/bin/bash
 # Installs the test build on the running emulator, runs the tests there and collects the pictures they take.
 set -x; mkdir -p shots
-adb install -r built/apk/debug/app-x86_64-debug.apk && adb install -r built/apk/androidTest/debug/app-debug-androidTest.apk || exit 1
+find built -name "*.apk"
+adb install -r "$(find built -name "*x86_64-debug.apk")" && adb install -r "$(find built -name "*androidTest.apk")" || exit 1
 adb logcat -c
 adb shell am instrument -w app.dumlo.test.test/androidx.test.runner.AndroidJUnitRunner | tee shots/result.txt
 adb logcat -d > shots/log.txt
