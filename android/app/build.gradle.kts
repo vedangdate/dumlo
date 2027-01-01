@@ -59,7 +59,8 @@ android {
     androidResources { noCompress += listOf("onnx", "txt") }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     packaging { jniLibs.useLegacyPackaging = false }
-    lint { abortOnError = true; checkDependencies = false; disable += listOf("SetTextI18n", "HardcodedText", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi") }
+    // NotificationPermission: the one notification belongs to a media session, which Android lets through without asking
+    lint { abortOnError = true; checkDependencies = false; disable += listOf("NotificationPermission", "SetTextI18n", "HardcodedText", "GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi") }
 }
 kotlin { jvmToolchain(17) }
 

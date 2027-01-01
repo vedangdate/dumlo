@@ -138,7 +138,7 @@ class Kit(val ctx: Activity, val look: Look) {
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         val body = col(14) { setPadding(dp(22), dp(24), dp(22), dp(24)); addView(title(name)); f(this@apply) }
         setContentView(ScrollView(ctx).apply { isVerticalScrollBarEnabled = false; background = GradientDrawable().apply { setColor(look.card); val r = 28 * d; cornerRadii = floatArrayOf(r, r, r, r, 0f, 0f, 0f, 0f) }; addView(body); insets { _, _, _, b -> body.setPadding(dp(22), dp(24), dp(22), dp(24) + b) } })
-        window?.apply { setBackgroundDrawable(null); setGravity(Gravity.BOTTOM); setLayout(minOf(ctx.resources.displayMetrics.widthPixels, dp(560)), WRAP_CONTENT); setDimAmount(.55f); setWindowAnimations(android.R.style.Animation_InputMethod); setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
+        window?.apply { if (android.os.Build.VERSION.SDK_INT >= 30) setDecorFitsSystemWindows(false); setBackgroundDrawable(null); setGravity(Gravity.BOTTOM); setLayout(minOf(ctx.resources.displayMetrics.widthPixels, dp(560)), WRAP_CONTENT); setDimAmount(.55f); setWindowAnimations(android.R.style.Animation_InputMethod); setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE) }
         setOnDismissListener { closed() }; show()
     }
     companion object {
