@@ -20,7 +20,7 @@ class RunScreen(private val a: MainActivity) {
     init {
         val wide = a.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         where = k.one(k.text("", 16, face = k.bold)).apply { gravity = Gravity.CENTER }; end = FrameLayout(a)
-        state = k.text("", 24, face = k.bold).apply { gravity = Gravity.CENTER }; what = k.text("", if (wide) 36 else 46, face = k.big).apply { gravity = Gravity.CENTER; maxLines = 2 }; next = k.text("", 20, face = k.bold).apply { gravity = Gravity.CENTER; maxLines = 2 }; hint = k.text("", 15).apply { gravity = Gravity.CENTER; visibility = View.GONE }
+        state = k.text("", 24, face = k.bold).apply { gravity = Gravity.CENTER }; what = k.text("", if (wide) 36 else 42, face = k.big).apply { gravity = Gravity.CENTER; maxLines = 2 }; next = k.text("", 20, face = k.bold).apply { gravity = Gravity.CENTER; maxLines = 2 }; hint = k.text("", 15).apply { gravity = Gravity.CENTER; visibility = View.GONE }
         controls = k.row(26) { gravity = Gravity.CENTER }; small = k.row(6) {}
         val top = k.row(8) { addView(end, k.lp(k.dp(48), k.dp(48))); addView(where, k.lp(0, WRAP_CONTENT, 1f)); addView(View(a), k.lp(k.dp(48), k.dp(1))) }
         body = k.col {
@@ -29,7 +29,7 @@ class RunScreen(private val a: MainActivity) {
                 addView(k.col { gravity = Gravity.CENTER; addView(state); addView(what, k.lp(top = 2)); addView(figure, k.lp(MATCH_PARENT, 0, 1f, top = 4)); addView(next, k.lp(top = 4)) }, k.lp(0, MATCH_PARENT, 1f))
                 addView(k.col { gravity = Gravity.CENTER; addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 10)); addView(hint); addView(controls, k.lp(top = 12)); addView(small, k.lp(top = 10)) }, k.lp(0, MATCH_PARENT, 1f))
             }, k.lp(MATCH_PARENT, 0, 1f, top = 6))
-            else { addView(state, k.lp(top = 18)); addView(what, k.lp(top = 4)); addView(figure, k.lp(MATCH_PARENT, 0, .62f, top = 8)); addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 20)); addView(next, k.lp(top = 18)); addView(hint, k.lp(top = 6)); addView(controls, k.lp(top = 18)); addView(small, k.lp(top = 18)) }
+            else { addView(state, k.lp(top = 14)); addView(what, k.lp(top = 2)); addView(figure, k.lp(MATCH_PARENT, 0, .46f, top = 8)); addView(count, k.lp(MATCH_PARENT, 0, 1f, top = 18)); addView(next, k.lp(top = 16)); addView(hint, k.lp(top = 6)); addView(controls, k.lp(top = 18)); addView(small, k.lp(top = 18)) }
         }
         count.setOnClickListener { s.toggle() }
         view = FrameLayout(a).apply { addView(tank); addView(body) }

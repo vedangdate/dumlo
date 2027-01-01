@@ -48,7 +48,7 @@ class TabScreen(private val a: MainActivity) {
             val star = names.firstOrNull { n -> Moves.find(n)?.let { it.group == "strength" && !it.front } == true } ?: names.firstOrNull { Moves.find(it) != null }
             if (star != null) addView(FigureView(a, true).tint(look.work, look.ink, if (look.dark) 0xFF2F6B4A.toInt() else 0xFF9CCFB2.toInt(), look.line).show(star), k.lp(MATCH_PARENT, k.dp(190)))
             addView(StripView(a, look).apply { periods = p.periods() }, k.lp(MATCH_PARENT, k.dp(44)))
-            addView(k.row(8) { p.blocks.forEach { b -> addView(k.one(k.text(b.name, 14, look.soft)), k.lp(0, WRAP_CONTENT, p.periods().filter { it.block == p.blocks.indexOf(b) }.sumOf { it.seconds } + 240f)) } }, k.lp(top = -6))
+            addView(k.row(8) { p.blocks.forEach { b -> addView(k.one(k.text(b.name, 14, look.soft)), k.lp(0, WRAP_CONTENT, p.periods().filter { it.block == p.blocks.indexOf(b) }.sumOf { it.seconds } + 700f)) } }, k.lp(top = -6))
             addView(k.button("Start", main = true, size = 24) { a.begin(store.current) }.apply { minHeight = k.dp(68); typeface = k.big; textSize = 30f; background = k.press(look.work, 34, over = look.onWork) })
             if (p.note.isNotEmpty()) addView(k.soft(p.note))
         })
@@ -67,7 +67,7 @@ class TabScreen(private val a: MainActivity) {
         addView(k.row(12) { addView(android.widget.ProgressBar(a).apply { indeterminateTintList = android.content.res.ColorStateList.valueOf(look.work) }, k.lp(k.dp(28), k.dp(28))); addView(k.text(desk.busy + "…", 17, face = k.bold), k.lp(0, WRAP_CONTENT, 1f)); addView(k.button("Stop") { desk.claude.stop() }, k.lp(WRAP_CONTENT)) }); return true }
 
     private fun item(b: Int, i: Int) { val first = store.current.blocks[b].items[i]
-        k.sheet(first.name, { fill() }) { d ->
+        desk.hold(); k.sheet(first.name, { desk.release(); fill() }) { d ->
             fun now() = store.current.blocks[b].items[i]
             fun set(f: (Item) -> Item) = desk.edit { it.item(b, i, f) }
             addView(FigureView(a, true).tint(look.work, look.ink, look.line, look.line).show(first.name), k.lp(MATCH_PARENT, k.dp(150)))
@@ -80,7 +80,7 @@ class TabScreen(private val a: MainActivity) {
                 addView(k.icon(Glyph.BIN, "Take it out", color = look.warn, go = { val p = store.current; if (p.blocks.sumOf { it.items.size } == 1) a.toast("A plan needs at least one move") else { desk.edit { q -> q.copy(blocks = q.blocks.mapIndexed { n, x -> if (n == b) x.copy(items = x.items.filterIndexed { m, _ -> m != i }) else x }.filter { it.items.isNotEmpty() }) }; d.dismiss() } })) })
             addView(k.button("Done", main = true) { d.dismiss() })
         } }
-    private fun block(b: Int) { k.sheet(store.current.blocks[b].name, { fill() }) { d ->
+    private fun block(b: Int) { desk.hold(); k.sheet(store.current.blocks[b].name, { desk.release(); fill() }) { d ->
         fun now() = store.current.blocks[b]
         fun set(f: (Block) -> Block) = desk.edit { it.block(b, f) }
         addView(k.stepper("Rounds", { "${now().rounds}" }) { n -> set { it.copy(rounds = (it.rounds + n).coerceIn(1, 8)) } }); addView(k.stepper("Break between rounds", { clock(now().gap) }) { n -> set { it.copy(gap = (it.gap + 5 * n).coerceIn(0, 180)) } })

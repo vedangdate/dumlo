@@ -35,6 +35,10 @@ test("skip, back, add time and swap", () => {
 });
 test("saved and restored at the same second", () => { const r = rig(); r.go(77); const s = JSON.parse(JSON.stringify(r.w.save())), w = C.WorkoutTimer.restore(s, () => {}, () => 5e9); assert.equal(w.secs(), r.w.secs()); assert.equal(w.now.n, r.w.now.n); });
 test("skipping the last move finishes", () => { const r = rig(); while (!r.w.over) r.w.skip(); assert.equal(r.log.at(-1)[0], "done"); });
+test("no shared name clashes with one the browser won't give up", () => {
+  const all = ["moves", "plan", "timer"].map(f => require("fs").readFileSync(`core/${f}.js`, "utf8")).join("\n"), names = [...all.matchAll(/^(?:const|let|class) (\w+)/gm)].map(m => m[1]);
+  for (const n of ["top", "window", "document", "location"]) assert.ok(!names.includes(n), n + " stops the page from starting");
+});
 test("spoken lines are short", () => {
   assert.equal(C.spoken(90), "a minute and a half"); assert.equal(C.spoken(75), "1 minute 15"); assert.equal(C.spoken(1), "1 second");
   const r = rig(); do { assert.ok(r.w.line().split(" ").length <= 18, r.w.line()); r.w.skip(); } while (!r.w.over);

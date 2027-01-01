@@ -37,7 +37,7 @@ function tidy(raw) {
   while (total(plan) > 120 * 60 && blocks.some(b => b.rounds > 1)) blocks.forEach(b => b.rounds > 1 && b.rounds--);
   return plan;
 }
-const top = b => b.rounds > 1 && b.name !== "Stretch" ? 60 : 120; // longest work period worth stretching to
+const longest = b => b.rounds > 1 && b.name !== "Stretch" ? 60 : 120; // longest work period worth stretching to
 // Nudges the work periods until the whole plan lasts the minutes asked for.
 function fit(plan, minutes) {
   const want = minutes * 60;
@@ -46,9 +46,9 @@ function fit(plan, minutes) {
     const all = plan.blocks.flatMap(b => b.items.map(it => ({b, it}))), {b, it} = all[i % all.length], step = diff > 0 ? 5 : -5;
     if (Math.abs(diff) < 5) break;
     if (Math.abs(diff) < 5 * b.rounds) { if (all.every(x => Math.abs(diff) < 5 * x.b.rounds)) break; continue; }
-    const max = top(b), next = it.s + step;
+    const max = longest(b), next = it.s + step;
     if (next >= 20 && next <= max) it.s = next;
-    else if (all.every(x => (step > 0 ? x.it.s >= top(x.b) : x.it.s <= 20))) {
+    else if (all.every(x => (step > 0 ? x.it.s >= longest(x.b) : x.it.s <= 20))) {
       const big = [...plan.blocks].sort((x, y) => y.rounds * y.items.length - x.rounds * x.items.length)[0];
       if (step > 0 && big.rounds < 8) big.rounds++; else if (step < 0 && big.rounds > 1) big.rounds--; else break;
     }

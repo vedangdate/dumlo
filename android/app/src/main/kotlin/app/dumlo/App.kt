@@ -39,7 +39,7 @@ class WorkoutService : Service() {
     private val app get() = DumloApp.of(this); private val session get() = app.session
     private val main = Handler(Looper.getMainLooper()); private lateinit var media: MediaSession; private lateinit var awake: PowerManager.WakeLock; private lateinit var ears: Ears
     private var shown = ""; private var pausedAt = 0L
-    private val beat = object : Runnable { override fun run() { session.tick(); if (session.timer != null) main.postDelayed(this, if (session.running) 100 else 1000); if (!session.running && SystemClock.elapsedRealtime() - pausedAt > 20 * 60_000L) ears.stop() } }
+    private val beat = object : Runnable { override fun run() { session.tick(); if (session.timer != null) main.postDelayed(this, if (session.running) 100 else 1000); if (!session.running && SystemClock.elapsedRealtime() - pausedAt > 20 * 60_000L) { ears.stop(); if (awake.isHeld) awake.release() } } }
     private val changed: () -> Unit = ::refresh
     override fun onBind(i: Intent?): IBinder? = null
 

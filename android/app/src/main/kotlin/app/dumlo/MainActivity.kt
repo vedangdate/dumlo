@@ -15,7 +15,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.Toast
 
-enum class Tab(val label: String) { TODAY("Workout"), PLAN("Plan"), LOG("Done"), SETTINGS("Settings") }
+enum class Tab(val label: String) { TODAY("Workout"), PLAN("Plan"), LOG("History"), SETTINGS("Settings") }
 
 /** The app's one window. Each screen is a small class that builds its views; this decides which one shows. */
 class MainActivity : Activity() {

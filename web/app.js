@@ -181,7 +181,7 @@ function home() {
   <div class="art">${pic(names.find(n => move(n)?.g === "strength" && move(n).f) || names.find(move) || "")}</div>
   <div style="display:grid;gap:18px">${live && Date.now() - live.at < 6 * 36e5 ? `<div class="resume"><span>You stopped partway through ${esc(live.plan.title)}, at ${esc((live.ps.slice(live.i).find(x => x.k === "work") || {}).n || "the end")}.</span><div class="row"><button data-act="pickup" id="pickup">Carry on</button><button class="quiet" data-act="droplive" id="droplive">Forget it</button></div></div>` : ""}
   <button class="go" data-act="start" id="start">Start</button>
-  ${bars(ps)}<div class="names">${p.blocks.map((b, i) => `<span style="flex:${sum(ps.filter(x => x.b === i).map(x => x.s)) + 240} 0 0">${esc(b.name)}</span>`).join("")}</div></div>${p.note ? `<p class="soft">${esc(p.note)}</p>` : ""}</div>`;
+  ${bars(ps)}<div class="names">${p.blocks.map((b, i) => `<span style="flex:${sum(ps.filter(x => x.b === i).map(x => x.s)) + 700} 0 0">${esc(b.name)}</span>`).join("")}</div></div>${p.note ? `<p class="soft">${esc(p.note)}</p>` : ""}</div>`;
   ai(); list(p); savedList(); logList();
   if (had && $(had)) $(had).focus({preventScroll: true}); window.scrollTo(0, y);
 }
