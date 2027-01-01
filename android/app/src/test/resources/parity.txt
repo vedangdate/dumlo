@@ -1,0 +1,280 @@
+plan 10 Whole body Gentle = 600 Whole body, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Chair squats,55,20;Knee push-ups,55,20;Glute bridges,50,20;Y raises,50,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10
+plan 10 Whole body Moderate = 600 Whole body, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Chair squats,55,15;Knee push-ups,55,15;Glute bridges,55,15;Y raises,55,15|Stretch/20/1/0:Cat and cow,65,10;Child's pose,60,10
+plan 10 Shoulders Gentle = 600 Shoulders, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Knee push-ups,55,20;Shoulder taps,55,20;Y raises,50,20;Glute bridges,50,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10
+plan 10 Shoulders Moderate = 600 Shoulders, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Knee push-ups,55,15;Shoulder taps,55,15;Y raises,55,15;Glute bridges,55,15|Stretch/20/1/0:Cat and cow,65,10;Child's pose,60,10
+plan 10 Core Gentle = 600 Core, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Dead bugs,55,20;Bird dogs,55,20;Knee plank,50,20;Glute bridges,50,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10
+plan 10 Core Moderate = 600 Core, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Dead bugs,55,15;Bird dogs,55,15;Knee plank,55,15;Glute bridges,55,15|Stretch/20/1/0:Cat and cow,65,10;Child's pose,60,10
+plan 10 Legs Gentle = 600 Legs, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Chair squats,55,20;Glute bridges,55,20;Reverse lunges,50,20;Calf raises,50,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10
+plan 10 Legs Moderate = 600 Legs, 10 min Warm-up/0/1/0:March on the spot,75,0;Arm circles,75,0|Strength/30/1/60:Chair squats,55,15;Glute bridges,55,15;Reverse lunges,55,15;Calf raises,55,15|Stretch/20/1/0:Cat and cow,65,10;Child's pose,60,10
+plan 10 Stretch only Gentle = 600 Stretch, 10 min Warm-up/0/1/0:March on the spot,55,0;Shoulder rolls,55,0|Stretch/20/1/20:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10
+plan 10 Stretch only Moderate = 600 Stretch, 10 min Warm-up/0/1/0:March on the spot,55,0;Shoulder rolls,55,0|Stretch/20/1/20:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10
+plan 20 Whole body Gentle = 1200 Whole body, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Chair squats,50,20;Knee push-ups,50,20;Glute bridges,45,20;Y raises,45,20;Dead bugs,45,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Whole body Moderate = 1200 Whole body, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Chair squats,50,15;Knee push-ups,50,15;Glute bridges,50,15;Y raises,50,15;Dead bugs,50,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Shoulders Gentle = 1200 Shoulders, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Knee push-ups,50,20;Shoulder taps,50,20;Y raises,45,20;Glute bridges,45,20;Wall slides,45,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Shoulders Moderate = 1200 Shoulders, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Knee push-ups,50,15;Shoulder taps,50,15;Y raises,50,15;Glute bridges,50,15;Wall slides,50,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Core Gentle = 1200 Core, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Dead bugs,50,20;Bird dogs,50,20;Knee plank,45,20;Glute bridges,45,20;Shoulder taps,45,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Core Moderate = 1200 Core, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Dead bugs,50,15;Bird dogs,50,15;Knee plank,50,15;Glute bridges,50,15;Shoulder taps,50,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Legs Gentle = 1200 Legs, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Chair squats,50,20;Glute bridges,50,20;Reverse lunges,45,20;Calf raises,45,20;Bird dogs,45,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Legs Moderate = 1200 Legs, 20 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0|Strength/30/2/60:Chair squats,50,15;Glute bridges,50,15;Reverse lunges,50,15;Calf raises,50,15;Bird dogs,50,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,55,10;Figure four stretch,55,10
+plan 20 Stretch only Gentle = 1200 Stretch, 20 min Warm-up/0/1/0:March on the spot,95,0;Shoulder rolls,95,0|Stretch/20/1/20:Cat and cow,85,10;Child's pose,85,10;Lying twist,80,10;Figure four stretch,80,10;Seated forward fold,80,10;Cross-body shoulder stretch,80,10;Overhead triceps stretch,80,10;Chest opener,80,10;Standing quad stretch,80,10;Neck stretch,80,10;Calf stretch,80,10
+plan 20 Stretch only Moderate = 1200 Stretch, 20 min Warm-up/0/1/0:March on the spot,95,0;Shoulder rolls,95,0|Stretch/20/1/20:Cat and cow,85,10;Child's pose,85,10;Lying twist,80,10;Figure four stretch,80,10;Seated forward fold,80,10;Cross-body shoulder stretch,80,10;Overhead triceps stretch,80,10;Chest opener,80,10;Standing quad stretch,80,10;Neck stretch,80,10;Calf stretch,80,10
+plan 30 Whole body Gentle = 1800 Whole body, 30 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/2/60:Chair squats,50,20;Knee push-ups,50,20;Glute bridges,50,20;Y raises,50,20;Dead bugs,50,20|Conditioning/45/1/20:Step jacks,45,20;Standing punches,45,20;Side steps,45,20;Heel digs,45,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,60,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10
+plan 30 Whole body Moderate = 1800 Whole body, 30 min Warm-up/0/1/0:March on the spot,55,0;Arm circles,55,0;Shoulder rolls,55,0;Slow squats,55,0;Hip circles,55,0|Strength/30/3/60:Chair squats,40,15;Knee push-ups,40,15;Glute bridges,40,15;Y raises,40,15;Dead bugs,40,15|Conditioning/45/1/20:Step jacks,30,15;Standing punches,35,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10
+plan 30 Shoulders Gentle = 1800 Shoulders, 30 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/2/60:Knee push-ups,50,20;Shoulder taps,50,20;Y raises,50,20;Glute bridges,50,20;Wall slides,50,20|Conditioning/45/1/20:Step jacks,45,20;Standing punches,45,20;Side steps,45,20;Heel digs,45,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,60,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10
+plan 30 Shoulders Moderate = 1800 Shoulders, 30 min Warm-up/0/1/0:March on the spot,55,0;Arm circles,55,0;Shoulder rolls,55,0;Slow squats,55,0;Hip circles,55,0|Strength/30/3/60:Knee push-ups,40,15;Shoulder taps,40,15;Y raises,40,15;Glute bridges,40,15;Wall slides,40,15|Conditioning/45/1/20:Step jacks,30,15;Standing punches,35,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10
+plan 30 Core Gentle = 1800 Core, 30 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/2/60:Dead bugs,50,20;Bird dogs,50,20;Knee plank,50,20;Glute bridges,50,20;Shoulder taps,50,20|Conditioning/45/1/20:Step jacks,45,20;Standing punches,45,20;Side steps,45,20;Heel digs,45,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,60,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10
+plan 30 Core Moderate = 1800 Core, 30 min Warm-up/0/1/0:March on the spot,55,0;Arm circles,55,0;Shoulder rolls,55,0;Slow squats,55,0;Hip circles,55,0|Strength/30/3/60:Dead bugs,40,15;Bird dogs,40,15;Knee plank,40,15;Glute bridges,40,15;Shoulder taps,40,15|Conditioning/45/1/20:Step jacks,30,15;Standing punches,35,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10
+plan 30 Legs Gentle = 1800 Legs, 30 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/2/60:Chair squats,50,20;Glute bridges,50,20;Reverse lunges,50,20;Calf raises,50,20;Bird dogs,50,20|Conditioning/45/1/20:Step jacks,45,20;Standing punches,45,20;Side steps,45,20;Heel digs,45,20|Stretch/20/1/0:Cat and cow,60,10;Child's pose,60,10;Lying twist,60,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10
+plan 30 Legs Moderate = 1800 Legs, 30 min Warm-up/0/1/0:March on the spot,55,0;Arm circles,55,0;Shoulder rolls,55,0;Slow squats,55,0;Hip circles,55,0|Strength/30/3/60:Chair squats,40,15;Glute bridges,40,15;Reverse lunges,40,15;Calf raises,40,15;Bird dogs,40,15|Conditioning/45/1/20:Step jacks,30,15;Standing punches,35,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10
+plan 30 Stretch only Gentle = 1800 Stretch, 30 min Warm-up/0/1/0:March on the spot,75,0;Shoulder rolls,75,0|Stretch/20/2/20:Cat and cow,65,10;Child's pose,65,10;Lying twist,65,10;Figure four stretch,65,10;Seated forward fold,65,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,60,10;Calf stretch,60,10
+plan 30 Stretch only Moderate = 1800 Stretch, 30 min Warm-up/0/1/0:March on the spot,75,0;Shoulder rolls,75,0|Stretch/20/2/20:Cat and cow,65,10;Child's pose,65,10;Lying twist,65,10;Figure four stretch,65,10;Seated forward fold,65,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,60,10;Calf stretch,60,10
+plan 45 Whole body Gentle = 2700 Whole body, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,65,0;Hip circles,65,0|Strength/30/3/60:Chair squats,45,20;Knee push-ups,45,20;Glute bridges,45,20;Y raises,45,20;Dead bugs,45,20;Reverse lunges,45,20|Conditioning/45/2/20:Step jacks,40,20;Standing punches,40,20;Side steps,40,20;Heel digs,40,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Whole body Moderate = 2700 Whole body, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/3/60:Chair squats,50,15;Knee push-ups,50,15;Glute bridges,50,15;Y raises,50,15;Dead bugs,50,15;Reverse lunges,50,15|Conditioning/45/2/20:Step jacks,40,15;Standing punches,40,15;Side steps,40,15;Heel digs,40,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Shoulders Gentle = 2700 Shoulders, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,65,0;Hip circles,65,0|Strength/30/3/60:Knee push-ups,45,20;Shoulder taps,45,20;Y raises,45,20;Glute bridges,45,20;Wall slides,45,20;Dead bugs,45,20|Conditioning/45/2/20:Step jacks,40,20;Standing punches,40,20;Side steps,40,20;Heel digs,40,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Shoulders Moderate = 2700 Shoulders, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/3/60:Knee push-ups,50,15;Shoulder taps,50,15;Y raises,50,15;Glute bridges,50,15;Wall slides,50,15;Dead bugs,50,15|Conditioning/45/2/20:Step jacks,40,15;Standing punches,40,15;Side steps,40,15;Heel digs,40,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Core Gentle = 2700 Core, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,65,0;Hip circles,65,0|Strength/30/3/60:Dead bugs,45,20;Bird dogs,45,20;Knee plank,45,20;Glute bridges,45,20;Shoulder taps,45,20;Slow squats,45,20|Conditioning/45/2/20:Step jacks,40,20;Standing punches,40,20;Side steps,40,20;Heel digs,40,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Core Moderate = 2700 Core, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/3/60:Dead bugs,50,15;Bird dogs,50,15;Knee plank,50,15;Glute bridges,50,15;Shoulder taps,50,15;Slow squats,50,15|Conditioning/45/2/20:Step jacks,40,15;Standing punches,40,15;Side steps,40,15;Heel digs,40,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Legs Gentle = 2700 Legs, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,65,0;Hip circles,65,0|Strength/30/3/60:Chair squats,45,20;Glute bridges,45,20;Reverse lunges,45,20;Calf raises,45,20;Bird dogs,45,20;Side leg lifts,45,20|Conditioning/45/2/20:Step jacks,40,20;Standing punches,40,20;Side steps,40,20;Heel digs,40,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Legs Moderate = 2700 Legs, 45 min Warm-up/0/1/0:March on the spot,70,0;Arm circles,70,0;Shoulder rolls,70,0;Slow squats,70,0;Hip circles,70,0|Strength/30/3/60:Chair squats,50,15;Glute bridges,50,15;Reverse lunges,50,15;Calf raises,50,15;Bird dogs,50,15;Side leg lifts,50,15|Conditioning/45/2/20:Step jacks,40,15;Standing punches,40,15;Side steps,40,15;Heel digs,40,15|Stretch/20/1/0:Cat and cow,60,10;Child's pose,55,10;Lying twist,55,10;Figure four stretch,55,10;Seated forward fold,55,10;Cross-body shoulder stretch,55,10;Overhead triceps stretch,55,10;Chest opener,55,10;Standing quad stretch,55,10
+plan 45 Stretch only Gentle = 2700 Stretch, 45 min Warm-up/0/1/0:March on the spot,85,0;Shoulder rolls,80,0|Stretch/20/3/20:Cat and cow,70,10;Child's pose,70,10;Lying twist,65,10;Figure four stretch,65,10;Seated forward fold,65,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,65,10;Calf stretch,65,10
+plan 45 Stretch only Moderate = 2700 Stretch, 45 min Warm-up/0/1/0:March on the spot,85,0;Shoulder rolls,80,0|Stretch/20/3/20:Cat and cow,70,10;Child's pose,70,10;Lying twist,65,10;Figure four stretch,65,10;Seated forward fold,65,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,65,10;Calf stretch,65,10
+plan 60 Whole body Gentle = 3600 Whole body, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Chair squats,40,20;Knee push-ups,40,20;Glute bridges,40,20;Y raises,40,20;Dead bugs,40,20;Reverse lunges,40,20|Conditioning/45/3/20:Step jacks,35,20;Standing punches,35,20;Side steps,35,20;Heel digs,35,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Whole body Moderate = 3600 Whole body, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Chair squats,45,15;Knee push-ups,45,15;Glute bridges,45,15;Y raises,45,15;Dead bugs,45,15;Reverse lunges,45,15|Conditioning/45/3/20:Step jacks,40,15;Standing punches,40,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Shoulders Gentle = 3600 Shoulders, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Knee push-ups,40,20;Shoulder taps,40,20;Y raises,40,20;Glute bridges,40,20;Wall slides,40,20;Dead bugs,40,20|Conditioning/45/3/20:Step jacks,35,20;Standing punches,35,20;Side steps,35,20;Heel digs,35,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Shoulders Moderate = 3600 Shoulders, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Knee push-ups,45,15;Shoulder taps,45,15;Y raises,45,15;Glute bridges,45,15;Wall slides,45,15;Dead bugs,45,15|Conditioning/45/3/20:Step jacks,40,15;Standing punches,40,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Core Gentle = 3600 Core, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Dead bugs,40,20;Bird dogs,40,20;Knee plank,40,20;Glute bridges,40,20;Shoulder taps,40,20;Slow squats,40,20|Conditioning/45/3/20:Step jacks,35,20;Standing punches,35,20;Side steps,35,20;Heel digs,35,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Core Moderate = 3600 Core, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Dead bugs,45,15;Bird dogs,45,15;Knee plank,45,15;Glute bridges,45,15;Shoulder taps,45,15;Slow squats,45,15|Conditioning/45/3/20:Step jacks,40,15;Standing punches,40,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Legs Gentle = 3600 Legs, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Chair squats,40,20;Glute bridges,40,20;Reverse lunges,40,20;Calf raises,40,20;Bird dogs,40,20;Side leg lifts,40,20|Conditioning/45/3/20:Step jacks,35,20;Standing punches,35,20;Side steps,35,20;Heel digs,35,20|Stretch/20/1/0:Cat and cow,55,10;Child's pose,55,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Legs Moderate = 3600 Legs, 60 min Warm-up/0/1/0:March on the spot,65,0;Arm circles,65,0;Shoulder rolls,65,0;Slow squats,65,0;Hip circles,65,0|Strength/30/5/60:Chair squats,45,15;Glute bridges,45,15;Reverse lunges,45,15;Calf raises,45,15;Bird dogs,45,15;Side leg lifts,45,15|Conditioning/45/3/20:Step jacks,40,15;Standing punches,40,15;Side steps,35,15;Heel digs,35,15|Stretch/20/1/0:Cat and cow,50,10;Child's pose,50,10;Lying twist,50,10;Figure four stretch,50,10;Seated forward fold,50,10;Cross-body shoulder stretch,50,10;Overhead triceps stretch,50,10;Chest opener,50,10;Standing quad stretch,50,10;Neck stretch,50,10
+plan 60 Stretch only Gentle = 3600 Stretch, 60 min Warm-up/0/1/0:March on the spot,80,0;Shoulder rolls,80,0|Stretch/20/4/20:Cat and cow,70,10;Child's pose,70,10;Lying twist,70,10;Figure four stretch,70,10;Seated forward fold,70,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,65,10;Calf stretch,65,10
+plan 60 Stretch only Moderate = 3600 Stretch, 60 min Warm-up/0/1/0:March on the spot,80,0;Shoulder rolls,80,0|Stretch/20/4/20:Cat and cow,70,10;Child's pose,70,10;Lying twist,70,10;Figure four stretch,70,10;Seated forward fold,70,10;Cross-body shoulder stretch,65,10;Overhead triceps stretch,65,10;Chest opener,65,10;Standing quad stretch,65,10;Neck stretch,65,10;Calf stretch,65,10
+7000 count 0 3 1803
+8000 count 0 2 1802
+9000 count 0 1 1801
+10000 enter 1 55 1800 Go. March on the spot, 55 seconds.
+55000 ten 1 10 1755 10 seconds. Next, Arm circles.
+62000 count 1 3 1748
+63000 count 1 2 1747
+64000 count 1 1 1746
+65000 enter 2 55 1745 Switch. Arm circles, 55 seconds.
+135000 enter 3 55 1690 Switch. Shoulder rolls, 55 seconds.
+140000 enter 3 55 1690 Switch. Shoulder rolls, 55 seconds.
+175000 half 3 35 1670
+200000 ten 3 10 1645 10 seconds. Next, Slow squats.
+207000 count 3 3 1638
+208000 count 3 2 1637
+209000 count 3 1 1636
+210000 enter 4 55 1635 Switch. Slow squats, 55 seconds.
+430000 late 9 15 1415 Knee push-ups. 15 seconds left.
+430000 enter 9 40 1440 Go. Wall slides, 40 seconds.
+460000 ten 9 10 1410 10 seconds.
+460000 enter 9 40 1440 Go. Wall slides, 40 seconds.
+462000 enter 10 15 1400 Rest, 15 seconds. Next, Glute bridges.
+468000 enter 11 40 1385 Go. Glute bridges, 40 seconds.
+471000 enter 12 15 1345 Rest, 15 seconds. Next, Y raises.
+again Rest. Y raises in 15 seconds.
+483000 count 12 3 1333
+484000 count 12 2 1332
+485000 count 12 1 1331
+486000 enter 13 40 1330 Go. Y raises, 40 seconds.
+516000 ten 13 10 1300 10 seconds.
+523000 count 13 3 1293
+524000 count 13 2 1292
+525000 count 13 1 1291
+526000 enter 14 15 1290 Rest, 15 seconds. Next, Dead bugs.
+538000 count 14 3 1278
+539000 count 14 2 1277
+540000 count 14 1 1276
+541000 enter 15 40 1275 Go. Dead bugs, 40 seconds.
+571000 ten 15 10 1245 10 seconds.
+578000 count 15 3 1238
+579000 count 15 2 1237
+580000 count 15 1 1236
+581000 enter 16 60 1235 Round 1 of 3 done. Break, 1 minute. Next, Chair squats.
+631000 ten 16 10 1185 10 seconds. Get ready.
+638000 count 16 3 1178
+639000 count 16 2 1177
+640000 count 16 1 1176
+641000 enter 17 40 1175 Go. Chair squats, 40 seconds.
+671000 ten 17 10 1145 10 seconds.
+678000 count 17 3 1138
+679000 count 17 2 1137
+680000 count 17 1 1136
+681000 enter 18 15 1135 Rest, 15 seconds. Next, Wall slides.
+693000 count 18 3 1123
+694000 count 18 2 1122
+695000 count 18 1 1121
+696000 enter 19 40 1120 Go. Wall slides, 40 seconds.
+726000 ten 19 10 1090 10 seconds.
+733000 count 19 3 1083
+734000 count 19 2 1082
+735000 count 19 1 1081
+736000 enter 20 15 1080 Rest, 15 seconds. Next, Glute bridges.
+748000 count 20 3 1068
+749000 count 20 2 1067
+750000 count 20 1 1066
+751000 enter 21 40 1065 Go. Glute bridges, 40 seconds.
+781000 ten 21 10 1035 10 seconds.
+788000 count 21 3 1028
+789000 count 21 2 1027
+790000 count 21 1 1026
+791000 enter 22 15 1025 Rest, 15 seconds. Next, Y raises.
+803000 count 22 3 1013
+804000 count 22 2 1012
+805000 count 22 1 1011
+806000 enter 23 40 1010 Go. Y raises, 40 seconds.
+836000 ten 23 10 980 10 seconds.
+843000 count 23 3 973
+844000 count 23 2 972
+845000 count 23 1 971
+846000 enter 24 15 970 Rest, 15 seconds. Next, Dead bugs.
+858000 count 24 3 958
+859000 count 24 2 957
+860000 count 24 1 956
+861000 enter 25 40 955 Go. Dead bugs, 40 seconds.
+891000 ten 25 10 925 10 seconds.
+898000 count 25 3 918
+899000 count 25 2 917
+900000 count 25 1 916
+901000 enter 26 60 915 Round 2 of 3 done. Break, 1 minute. Next, Chair squats.
+951000 ten 26 10 865 10 seconds. Get ready.
+958000 count 26 3 858
+959000 count 26 2 857
+960000 count 26 1 856
+961000 enter 27 40 855 Go. Chair squats, 40 seconds.
+991000 ten 27 10 825 10 seconds.
+998000 count 27 3 818
+999000 count 27 2 817
+1000000 count 27 1 816
+1001000 enter 28 15 815 Rest, 15 seconds. Next, Wall slides.
+1013000 count 28 3 803
+1014000 count 28 2 802
+1015000 count 28 1 801
+1016000 enter 29 40 800 Go. Wall slides, 40 seconds.
+1046000 ten 29 10 770 10 seconds.
+1053000 count 29 3 763
+1054000 count 29 2 762
+1055000 count 29 1 761
+1056000 enter 30 15 760 Rest, 15 seconds. Next, Glute bridges.
+1068000 count 30 3 748
+1069000 count 30 2 747
+1070000 count 30 1 746
+1071000 enter 31 40 745 Go. Glute bridges, 40 seconds.
+1101000 ten 31 10 715 10 seconds.
+1108000 count 31 3 708
+1109000 count 31 2 707
+1110000 count 31 1 706
+1111000 enter 32 15 705 Rest, 15 seconds. Next, Y raises.
+1123000 count 32 3 693
+1124000 count 32 2 692
+1125000 count 32 1 691
+1126000 enter 33 40 690 Go. Y raises, 40 seconds.
+1156000 ten 33 10 660 10 seconds.
+1163000 count 33 3 653
+1164000 count 33 2 652
+1165000 count 33 1 651
+1166000 enter 34 15 650 Rest, 15 seconds. Next, Dead bugs.
+1178000 count 34 3 638
+1179000 count 34 2 637
+1180000 count 34 1 636
+1181000 enter 35 40 635 Go. Dead bugs, 40 seconds.
+1211000 ten 35 10 605 10 seconds.
+1218000 count 35 3 598
+1219000 count 35 2 597
+1220000 count 35 1 596
+1221000 enter 36 45 595 Strength done. Break, 45 seconds. Next, Step jacks.
+1256000 ten 36 10 560 10 seconds. Get ready.
+1263000 count 36 3 553
+1264000 count 36 2 552
+1265000 count 36 1 551
+1266000 enter 37 30 550 Go. Step jacks, 30 seconds.
+1286000 ten 37 10 530 10 seconds.
+1293000 count 37 3 523
+1294000 count 37 2 522
+1295000 count 37 1 521
+1296000 enter 38 15 520 Rest, 15 seconds. Next, Standing punches.
+1308000 count 38 3 508
+1309000 count 38 2 507
+1310000 count 38 1 506
+1311000 enter 39 35 505 Go. Standing punches, 35 seconds.
+1336000 ten 39 10 480 10 seconds.
+1343000 count 39 3 473
+1344000 count 39 2 472
+1345000 count 39 1 471
+1346000 enter 40 15 470 Rest, 15 seconds. Next, Side steps.
+1358000 count 40 3 458
+1359000 count 40 2 457
+1360000 count 40 1 456
+1361000 enter 41 35 455 Go. Side steps, 35 seconds.
+1386000 ten 41 10 430 10 seconds.
+1393000 count 41 3 423
+1394000 count 41 2 422
+1395000 count 41 1 421
+1396000 enter 42 15 420 Rest, 15 seconds. Next, Heel digs.
+1408000 count 42 3 408
+1409000 count 42 2 407
+1410000 count 42 1 406
+1411000 enter 43 35 405 Go. Heel digs, 35 seconds.
+1436000 ten 43 10 380 10 seconds.
+1443000 count 43 3 373
+1444000 count 43 2 372
+1445000 count 43 1 371
+1446000 enter 44 20 370 Conditioning done. Break, 20 seconds. Next, Cat and cow.
+1463000 count 44 3 353
+1464000 count 44 2 352
+1465000 count 44 1 351
+1466000 enter 45 50 350 Go. Cat and cow, 50 seconds.
+1506000 ten 45 10 310 10 seconds.
+1513000 count 45 3 303
+1514000 count 45 2 302
+1515000 count 45 1 301
+1516000 enter 46 10 300 Next, Child's pose.
+1523000 count 46 3 293
+1524000 count 46 2 292
+1525000 count 46 1 291
+1526000 enter 47 50 290 Go. Child's pose, 50 seconds.
+1566000 ten 47 10 250 10 seconds.
+1573000 count 47 3 243
+1574000 count 47 2 242
+1575000 count 47 1 241
+1576000 enter 48 10 240 Next, Lying twist.
+1583000 count 48 3 233
+1584000 count 48 2 232
+1585000 count 48 1 231
+1586000 enter 49 50 230 Go. Lying twist, 50 seconds.
+1611000 sides 49 25 205
+1626000 ten 49 10 190 10 seconds.
+1633000 count 49 3 183
+1634000 count 49 2 182
+1635000 count 49 1 181
+1636000 enter 50 10 180 Next, Figure four stretch.
+1643000 count 50 3 173
+1644000 count 50 2 172
+1645000 count 50 1 171
+1646000 enter 51 50 170 Go. Figure four stretch, 50 seconds.
+1671000 sides 51 25 145
+1686000 ten 51 10 130 10 seconds.
+1693000 count 51 3 123
+1694000 count 51 2 122
+1695000 count 51 1 121
+1696000 enter 52 10 120 Next, Seated forward fold.
+1703000 count 52 3 113
+1704000 count 52 2 112
+1705000 count 52 1 111
+1706000 enter 53 50 110 Go. Seated forward fold, 50 seconds.
+1746000 ten 53 10 70 10 seconds.
+1753000 count 53 3 63
+1754000 count 53 2 62
+1755000 count 53 1 61
+1756000 enter 54 10 60 Next, Cross-body shoulder stretch.
+1763000 count 54 3 53
+1764000 count 54 2 52
+1765000 count 54 1 51
+1766000 enter 55 50 50 Go. Cross-body shoulder stretch, 50 seconds.
+1791000 sides 55 25 25
+1806000 ten 55 10 10 10 seconds.
+1813000 count 55 3 3
+1814000 count 55 2 2
+1815000 count 55 1 1
+1816000 done 55 0 0
+skipped Wall slides,Glute bridges
