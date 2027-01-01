@@ -8,6 +8,7 @@ Dumlo is a voice-led interval timer for home workouts, in the style of a Pomodor
 - Speaks short cues, with beeps for the last three seconds.
 - Pause, back, skip, say again, add 15 seconds, how to, and swap a move, all in one tap.
 - Asks Claude for a new workout, a change to one, or a quick answer about a move. Without Claude, a built-in planner does the job.
+- Fills the screen with green for work and blue for rest, in a light or a dark look.
 - Keeps plans and a log of finished workouts for each person separately.
 
 ## Layout
@@ -16,7 +17,7 @@ Dumlo is a voice-led interval timer for home workouts, in the style of a Pomodor
 | --- | --- |
 | `core/` | The parts any app can reuse: `moves.js` (moves, tips, drawings), `plan.js` (the plan format, checks, built-in planner), `timer.js` (the clock and the spoken lines). No page code. |
 | `web/` | The page, made to run as a Claude artifact. |
-| `android/` | Room for the Android app. Not started yet. |
+| `android/` | The Android app. Each person can add their own Claude key in it. See `android/README.md`. |
 | `tests/` | Checks for the core and the page. |
 
 ## Use it
