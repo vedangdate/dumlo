@@ -1,0 +1,13 @@
+name: Android
+on:
+  push:
+    branches: [android-app]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools $ANDROID_HOME/system-images 2>/dev/null; java -version; ls -l /dev/kvm; echo probe > p.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: probe, path: p.txt }
