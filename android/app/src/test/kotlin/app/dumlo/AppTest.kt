@@ -15,6 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 import java.io.IOException
 import javax.crypto.spec.SecretKeySpec
 
@@ -29,7 +30,7 @@ class Stand(var reply: (String?) -> Reply) : Wire {
 }
 class Ear : Speaker { val said = mutableListOf<String>(); val beeps = mutableListOf<Speaker.Beep>(); override fun say(text: String) { said += text }; override fun beep(b: Speaker.Beep) { beeps += b }; override fun hush() { said += "-" } }
 
-@RunWith(RobolectricTestRunner::class) @Config(sdk = [35], application = android.app.Application::class)
+@RunWith(RobolectricTestRunner::class) @ConscryptMode(ConscryptMode.Mode.OFF) @Config(sdk = [35], application = android.app.Application::class)
 class AppTest {
     private val ctx: Context = RuntimeEnvironment.getApplication(); private lateinit var store: Store; private val lock = Lock { SecretKeySpec(ByteArray(32) { 7 }, "AES") }; private val vault = Vault(ctx, lock)
     private var t = 1_000L; private val ear = Ear(); private lateinit var s: Session
